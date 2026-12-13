@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotations | FinDesk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar__brand">
+      <span class="sidebar__logo">F</span>
+      <span>Fin<em>Desk</em></span>
+    </a>
+    <nav class="sidebar__nav" aria-label="Sidebar">
+      <a href="dashboard.html" class="sidebar__link">Dashboard</a>
+      <a href="clients.html" class="sidebar__link">Clients</a>
+      <a href="services.html" class="sidebar__link">Services</a>
+      <a href="requests.html" class="sidebar__link">Requests <span class="sidebar__badge" id="pending-badge">0</span></a>
+      <a href="quotations.html" class="sidebar__link is-active">Quotations</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <span class="avatar" id="user-avatar">A</span>
+        <div>
+          <p class="sidebar__user-name" id="user-name">Admin</p>
+          <p class="sidebar__user-role" id="user-role">admin</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost-light" id="logout-btn">Log out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <h1 class="topbar__title">Quotations</h1>
+      <div class="topbar__actions">
+        <div class="dropdown">
+          <button type="button" class="icon-btn" id="notification-btn" aria-label="Notifications">
+            &#128276;<span class="icon-btn__count" id="notification-count">0</span>
+          </button>
+          <div class="dropdown__panel" id="notification-panel">
+            <div class="dropdown__header"><span>Notifications</span>
+              <button type="button" class="btn btn--sm btn--outline" id="mark-read-btn">Mark all read</button>
+            </div>
+            <div id="notification-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header no-print">
+        <div>
+          <h2>Smart quotation generator</h2>
+          <p>Build a quotation, preview it, then print or save it as PDF.</p>
+        </div>
+      </div>
+
+      <section class="quotation-layout">
+        <!-- Builder -->
+        <form class="card no-print" id="quotation-form" novalidate>
+          <h3 class="card__title">Quotation details</h3>
+          <input type="hidden" id="quotation-id">
+
+          <div class="form-group">
+            <label for="quotation-number">Quotation number</label>
+            <input type="text" id="quotation-number" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label for="quotation-client">Client</label>
+            <select id="quotation-client" class="form-control"></select>
+            <span class="form-error" id="quotation-client-error"></span>
+          </div>
+
+          <fieldset class="form-group">
+            <legend class="form-label-legend">Services</legend>
+            <div id="quotation-services" class="check-grid"></div>
+            <span class="form-error" id="quotation-services-error"></span>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quotation-issue-date">Issue date</label>
+              <input type="date" id="quotation-issue-date" class="form-control">
+              <span class="form-error" id="quotation-issue-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="quotation-valid-until">Valid until</label>
+              <input type="date" id="quotation-valid-until" class="form-control">
+              <span class="form-error" id="quotation-valid-error"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quotation-discount">Discount (%)</label>
+              <input type="number" id="quotation-discount" class="form-control" min="0" max="100" value="0">
+              <span class="form-error" id="quotation-discount-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="quotation-status">Status</label>
+              <select id="quotation-status" class="form-control">
+                <option value="draft">Draft</option>
+                <option value="sent">Sent</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal__footer">
+            <button type="reset" class="btn btn--outline" id="quotation-reset-btn">Clear</button>
+            <button type="submit" class="btn btn--primary">Save quotation</button>
+          </div>
+        </form>
+
+        <!-- Live preview -->
+        <article class="card quotation-preview-card">
+          <div class="card__header no-print">
+            <h3 class="card__title">Preview</h3>
+            <button type="button" class="btn btn--dark btn--sm" id="print-quotation-btn">Print / Save as PDF</button>
+          </div>
+          <div class="quotation-document" id="quotation-preview">
+            <header class="quotation-document__header">
+              <div>
+                <p class="quotation-document__brand">Fin<em>Desk</em></p>
+                <p class="text-muted">Demonstration business, Karachi, Pakistan</p>
+              </div>
+              <div class="quotation-document__meta">
+                <h4>QUOTATION</h4>
+                <p id="preview-number">-</p>
+                <p>Issued: <span id="preview-issue">-</span></p>
+                <p>Valid until: <span id="preview-valid">-</span></p>
+              </div>
+            </header>
+            <section>
+              <p class="text-muted">Prepared for</p>
+              <p id="preview-client"><strong>Select a client</strong></p>
+            </section>
+            <table class="table">
+              <thead><tr><th>Service</th><th>Price (PKR)</th></tr></thead>
+              <tbody id="preview-items"></tbody>
+            </table>
+            <dl class="quotation-totals">
+              <div><dt>Subtotal</dt><dd id="preview-subtotal">0</dd></div>
+              <div><dt>Discount</dt><dd id="preview-discount">0</dd></div>
+              <div class="quotation-totals__final"><dt>Total</dt><dd id="preview-total">0</dd></div>
+            </dl>
+            <p class="quotation-document__note">Sample document generated by a demonstration system. Not a legal offer.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="card no-print">
+        <h3 class="card__title">All quotations</h3>
+        <div class="toolbar">
+          <input type="search" id="quotation-search" class="form-control toolbar__search" placeholder="Search by number or client">
+          <select id="quotation-filter-status" class="form-control" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="expired">Expired</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Number</th><th>Client</th><th>Issued</th><th>Valid until</th><th>Total (PKR)</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="quotations-table-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state hidden" id="quotations-empty">No quotations match your filters.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal__dialog">
+    <h3 id="confirm-title">Delete quotation?</h3>
+    <p class="text-muted" id="confirm-message">This action cannot be undone.</p>
+    <div class="modal__footer">
+      <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+      <button type="button" class="btn btn--danger" id="confirm-delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script src="js/quotations.js"></script>
+</body>
+</html>

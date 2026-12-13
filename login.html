@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | FinDesk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+  <main class="login">
+    <aside class="login__brand-panel">
+      <a href="index.html" class="landing-brand">
+        <span class="sidebar__logo">F</span>
+        <span>Fin<em>Desk</em></span>
+      </a>
+      <h2>Welcome back</h2>
+      <p>Sign in to manage clients, requests and quotations.</p>
+    </aside>
+
+    <section class="login__form-panel">
+      <form id="login-form" class="login__form" novalidate>
+        <h1>Sign in</h1>
+        <p class="text-muted">Use one of the demo accounts below.</p>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-control"
+                 placeholder="admin@findesk.demo" autocomplete="username">
+          <span class="form-error" id="email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-control"
+                 placeholder="Enter your password" autocomplete="current-password">
+          <span class="form-error" id="password-error"></span>
+        </div>
+
+        <p class="form-error" id="login-error" role="alert"></p>
+
+        <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+
+        <div class="login__demo">
+          <strong>Demo accounts</strong>
+          <p>Admin: admin@findesk.demo / Admin@123</p>
+          <p>Staff: staff@findesk.demo / Staff@123</p>
+        </div>
+
+        <p class="login__warning">
+          <strong>Security notice:</strong> this login is a front-end demonstration only.
+          Credentials are checked in the browser and can be read by anyone, so it is
+          <em>not</em> secure. Real authentication needs a server with hashed passwords
+          and sessions.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | FinDesk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar__brand">
+      <span class="sidebar__logo">F</span>
+      <span>Fin<em>Desk</em></span>
+    </a>
+    <nav class="sidebar__nav" aria-label="Sidebar">
+      <a href="dashboard.html" class="sidebar__link is-active">Dashboard</a>
+      <a href="clients.html" class="sidebar__link">Clients</a>
+      <a href="services.html" class="sidebar__link">Services</a>
+      <a href="requests.html" class="sidebar__link">Requests <span class="sidebar__badge" id="pending-badge">0</span></a>
+      <a href="quotations.html" class="sidebar__link">Quotations</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <span class="avatar" id="user-avatar">A</span>
+        <div>
+          <p class="sidebar__user-name" id="user-name">Admin</p>
+          <p class="sidebar__user-role" id="user-role">admin</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost-light" id="logout-btn">Log out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <h1 class="topbar__title">Dashboard</h1>
+      <div class="topbar__actions">
+        <div class="dropdown">
+          <button type="button" class="icon-btn" id="notification-btn" aria-label="Notifications">
+            &#128276;<span class="icon-btn__count" id="notification-count">0</span>
+          </button>
+          <div class="dropdown__panel" id="notification-panel">
+            <div class="dropdown__header"><span>Notifications</span>
+              <button type="button" class="btn btn--sm btn--outline" id="mark-read-btn">Mark all read</button>
+            </div>
+            <div id="notification-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h2>Business overview</h2>
+          <p>Demonstration data: all records are fictional.</p>
+        </div>
+        <div class="quick-actions no-print">
+          <a href="clients.html?action=add" class="btn btn--primary">+ Add client</a>
+          <a href="requests.html?action=add" class="btn btn--outline">+ New request</a>
+          <a href="quotations.html" class="btn btn--dark">New quotation</a>
+        </div>
+      </div>
+
+      <section class="grid grid--4" aria-label="Key statistics">
+        <article class="card stat-card"><div><p class="stat-card__label">Total clients</p><p class="stat-card__value" id="stat-clients">0</p></div></article>
+        <article class="card stat-card"><div><p class="stat-card__label">Service requests</p><p class="stat-card__value" id="stat-requests">0</p></div></article>
+        <article class="card stat-card"><div><p class="stat-card__label">Quotations</p><p class="stat-card__value" id="stat-quotations">0</p></div></article>
+        <article class="card stat-card"><div><p class="stat-card__label">Approved quotations</p><p class="stat-card__value" id="stat-approved">0</p></div></article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card">
+          <div class="card__header">
+            <h3 class="card__title">Monthly revenue overview</h3>
+            <span class="badge badge--gold">Approved quotations</span>
+          </div>
+          <canvas id="revenue-chart" width="700" height="280" aria-label="Monthly revenue chart"></canvas>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Business summary</h3>
+          <ul class="summary-list">
+            <li><span>Pending requests</span><strong id="summary-pending">0</strong></li>
+            <li><span>Active clients</span><strong id="summary-active-clients">0</strong></li>
+            <li><span>Completed requests</span><strong id="summary-completed">0</strong></li>
+            <li><span>Total approved revenue</span><strong id="summary-revenue">0</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card">
+          <div class="card__header">
+            <h3 class="card__title">Recent requests</h3>
+            <a href="requests.html" class="btn btn--sm btn--outline">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Client</th><th>Priority</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="recent-requests"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Recent client activity</h3>
+          <div class="timeline" id="activity-timeline"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

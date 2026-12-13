@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients | FinDesk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar__brand">
+      <span class="sidebar__logo">F</span>
+      <span>Fin<em>Desk</em></span>
+    </a>
+    <nav class="sidebar__nav" aria-label="Sidebar">
+      <a href="dashboard.html" class="sidebar__link">Dashboard</a>
+      <a href="clients.html" class="sidebar__link is-active">Clients</a>
+      <a href="services.html" class="sidebar__link">Services</a>
+      <a href="requests.html" class="sidebar__link">Requests <span class="sidebar__badge" id="pending-badge">0</span></a>
+      <a href="quotations.html" class="sidebar__link">Quotations</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <span class="avatar" id="user-avatar">A</span>
+        <div>
+          <p class="sidebar__user-name" id="user-name">Admin</p>
+          <p class="sidebar__user-role" id="user-role">admin</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost-light" id="logout-btn">Log out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+      <h1 class="topbar__title">Clients</h1>
+      <div class="topbar__actions">
+        <div class="dropdown">
+          <button type="button" class="icon-btn" id="notification-btn" aria-label="Notifications">
+            &#128276;<span class="icon-btn__count" id="notification-count">0</span>
+          </button>
+          <div class="dropdown__panel" id="notification-panel">
+            <div class="dropdown__header"><span>Notifications</span>
+              <button type="button" class="btn btn--sm btn--outline" id="mark-read-btn">Mark all read</button>
+            </div>
+            <div id="notification-list"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h2>Client management</h2>
+          <p>Add, search, edit and review your clients.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="add-client-btn">+ Add client</button>
+      </div>
+
+      <section class="card">
+        <div class="toolbar">
+          <input type="search" id="client-search" class="form-control toolbar__search" placeholder="Search by name or email">
+          <select id="client-filter-company" class="form-control" aria-label="Filter by company">
+            <option value="all">All companies</option>
+          </select>
+          <select id="client-sort" class="form-control" aria-label="Sort clients">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A to Z</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Registered</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="clients-table-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state hidden" id="clients-empty">No clients match your search.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Add / edit client -->
+<div class="modal" id="client-modal" role="dialog" aria-modal="true" aria-labelledby="client-modal-title">
+  <div class="modal__dialog">
+    <div class="modal__header">
+      <h3 id="client-modal-title">Add client</h3>
+      <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+    <form id="client-form" novalidate>
+      <input type="hidden" id="client-id">
+      <div class="form-group">
+        <label for="client-name">Full name</label>
+        <input type="text" id="client-name" class="form-control">
+        <span class="form-error" id="client-name-error"></span>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="client-email">Email</label>
+          <input type="email" id="client-email" class="form-control">
+          <span class="form-error" id="client-email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="client-phone">Phone number</label>
+          <input type="tel" id="client-phone" class="form-control">
+          <span class="form-error" id="client-phone-error"></span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="client-company">Company name</label>
+        <input type="text" id="client-company" class="form-control">
+        <span class="form-error" id="client-company-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="client-address">Address</label>
+        <textarea id="client-address" class="form-control" rows="2"></textarea>
+        <span class="form-error" id="client-address-error"></span>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn--primary">Save client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Client details and enquiry history -->
+<div class="modal" id="client-detail-modal" role="dialog" aria-modal="true" aria-labelledby="client-detail-title">
+  <div class="modal__dialog">
+    <div class="modal__header">
+      <h3 id="client-detail-title">Client details</h3>
+      <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+    <div id="client-detail-body"></div>
+    <h4>Enquiry history</h4>
+    <div class="timeline" id="client-history"></div>
+  </div>
+</div>
+
+<!-- Delete confirmation -->
+<div class="modal" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal__dialog">
+    <h3 id="confirm-title">Delete client?</h3>
+    <p class="text-muted" id="confirm-message">This action cannot be undone.</p>
+    <div class="modal__footer">
+      <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+      <button type="button" class="btn btn--danger" id="confirm-delete-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="main.js"></script>
+<script src="clients.js"></script>
+</body>
+</html>

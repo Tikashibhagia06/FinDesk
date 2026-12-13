@@ -1,0 +1,121 @@
+/* ==========================================================
+   FinDesk - Login page and landing page styles
+   ========================================================== */
+
+/* ---------- Shared brand link ---------- */
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.landing-brand em { font-style: normal; color: var(--champagne); }
+
+/* ---------- Login page ---------- */
+.login-page { background: var(--navy); }
+
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.login__brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 5rem;
+  background: var(--slate);
+  color: var(--white);
+}
+
+.login__brand-panel h2 { font-size: 2.2rem; margin-top: var(--space-4); }
+.login__brand-panel p { color: #aab6c8; max-width: 380px; }
+
+.login__form-panel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: var(--cloud);
+}
+
+.login__form {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-4);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+}
+
+.login__form h1 { margin-bottom: 0.25rem; }
+.login__form > p { margin-bottom: var(--space-3); }
+
+.login__demo {
+  margin-top: var(--space-3);
+  padding: var(--space-2);
+  background: var(--cloud);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+}
+
+.login__warning {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border-left: 3px solid var(--warning);
+  background: rgba(242, 184, 75, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+/* ---------- Landing page ---------- */
+.landing { background: var(--navy); color: var(--white); }
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 5%;
+}
+
+.landing-nav { display: flex; align-items: center; gap: var(--space-3); font-size: 0.9rem; }
+.landing-nav a:not(.btn):hover { color: var(--teal); }
+
+.hero { padding: 6rem 5% 5rem; }
+.hero__text { max-width: 700px; }
+
+.hero__eyebrow {
+  color: var(--champagne);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  margin-bottom: var(--space-2);
+}
+
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: var(--space-2); }
+.hero__lead { color: #aab6c8; font-size: 1.1rem; margin-bottom: var(--space-3); }
+.hero__buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__secondary { color: var(--white); border-color: rgba(255, 255, 255, 0.25); }
+.hero__note { margin-top: var(--space-3); font-size: 0.8rem; color: var(--text-muted); }
+
+.landing-section { padding: 4rem 5%; background: var(--slate); }
+.landing-section:nth-of-type(odd) { background: var(--navy); }
+.landing-section h2 { margin-bottom: var(--space-3); }
+.landing-section .card { color: var(--text); }
+
+.landing-footer {
+  padding: var(--space-3) 5%;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; }
+  .login__brand-panel { display: none; }
+}

@@ -1,0 +1,587 @@
+/* ==========================================================
+   FinDesk - Reusable components
+   Buttons, cards, forms, tables, badges, modal, toast,
+   timeline, notification dropdown.
+   ========================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+    background var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary { background: var(--teal); color: var(--navy); }
+.btn--primary:hover { background: #1bb5a4; }
+
+.btn--dark { background: var(--navy); color: var(--white); }
+.btn--dark:hover { background: var(--slate); }
+
+.btn--outline { background: transparent; border-color: #d5dde8; color: var(--text); }
+.btn--outline:hover { border-color: var(--teal); color: var(--teal); }
+
+.btn--danger { background: var(--danger); color: var(--white); }
+.btn--ghost-light { background: transparent; color: #aab6c8; border-color: rgba(255, 255, 255, 0.15); width: 100%; }
+.btn--ghost-light:hover { color: var(--white); border-color: var(--teal); }
+
+.btn--sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.btn--block { width: 100%; }
+
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: box-shadow var(--transition);
+}
+
+.icon-btn:hover { box-shadow: var(--shadow-hover); }
+
+.icon-btn__count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.card--hover:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.card__title { font-size: 1.05rem; }
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat-card__icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: rgba(32, 199, 181, 0.12);
+  color: var(--teal);
+  font-size: 1.4rem;
+}
+
+.stat-card__label { color: var(--text-muted); font-size: 0.85rem; }
+.stat-card__value { font-size: 1.7rem; font-weight: 700; }
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: var(--space-2); }
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: var(--white);
+  border: 1px solid #d5dde8;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(32, 199, 181, 0.18);
+}
+
+.form-control.is-invalid { border-color: var(--danger); }
+
+.form-error {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--danger);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.toolbar .form-control { width: auto; min-width: 180px; }
+.toolbar__search { flex: 1; min-width: 220px; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  border-bottom: 1px solid #e4eaf1;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.table tbody tr { transition: background var(--transition); }
+.table tbody tr:hover { background: #f8fafc; }
+
+.table__actions { display: flex; gap: 0.4rem; }
+
+.empty-state {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge--success { background: rgba(32, 167, 121, 0.12); color: var(--success); }
+.badge--warning { background: rgba(242, 184, 75, 0.18); color: #b17a10; }
+.badge--danger  { background: rgba(229, 107, 112, 0.14); color: var(--danger); }
+.badge--info    { background: rgba(32, 199, 181, 0.14); color: #138f82; }
+.badge--neutral { background: #e9eef4; color: var(--text-muted); }
+.badge--gold    { background: rgba(232, 201, 139, 0.3); color: #8a6a22; }
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background: rgba(16, 27, 45, 0.55);
+}
+
+.modal.is-open { display: flex; }
+
+.modal__dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-hover);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.modal__close {
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Toast ---------- */
+.toast-container {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.toast {
+  padding: 0.8rem 1.2rem;
+  background: var(--navy);
+  color: var(--white);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  font-size: 0.9rem;
+}
+
+.toast--error { border-left-color: var(--danger); }
+
+/* ---------- Timeline (activity history) ---------- */
+.timeline { position: relative; padding-left: 1.5rem; }
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: #e4eaf1;
+}
+
+.timeline__item { position: relative; padding-bottom: var(--space-2); }
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid var(--white);
+}
+
+.timeline__text { font-size: 0.9rem; }
+.timeline__time { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ---------- Notification dropdown ---------- */
+.dropdown { position: relative; }
+
+.dropdown__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 320px;
+  display: none;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  overflow: hidden;
+}
+
+.dropdown__panel.is-open { display: block; }
+
+.dropdown__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eef2f6;
+  font-weight: 600;
+}
+
+.notification-item {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f4f8;
+  font-size: 0.85rem;
+}
+
+.notification-item.is-unread { background: rgba(32, 199, 181, 0.07); }
+.notification-item--warning { border-left: 3px solid var(--warning); }
+.notification-item--danger { border-left: 3px solid var(--danger); }
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .dropdown__panel { width: 280px; right: -60px; }
+}
+
+/* ==========================================================
+   Additional components (Phase 2)
+   Checkbox lists, client detail view, recommendation box,
+   and the quotation document.
+   ========================================================== */
+
+/* ---------- Fieldsets and checkbox lists ---------- */
+fieldset {
+  border: none;
+  min-width: 0;
+}
+
+.form-label-legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #d5dde8;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.check-item:hover {
+  border-color: var(--teal);
+}
+
+.check-item:has(input:checked) {
+  border-color: var(--teal);
+  background: rgba(32, 199, 181, 0.08);
+}
+
+.check-item input {
+  accent-color: var(--teal);
+}
+
+.check-item__price {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- Smart recommendation box ---------- */
+#recommendation-box {
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  border-left: 3px solid var(--champagne);
+  border-radius: var(--radius-sm);
+  background: rgba(232, 201, 139, 0.18);
+  font-size: 0.85rem;
+}
+
+/* ---------- Client detail view ---------- */
+.detail-list {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: var(--space-3);
+  font-size: 0.9rem;
+}
+
+.detail-list dt {
+  color: var(--text-muted);
+}
+
+.detail-list dd {
+  font-weight: 500;
+}
+
+/* ---------- Quotation page layout ---------- */
+.quotation-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  align-items: start;
+}
+
+/* ---------- Quotation document (looks like a real business paper) ---------- */
+.quotation-document {
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid #e4eaf1;
+  border-top: 5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.quotation-document__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-bottom: 2px solid var(--champagne);
+}
+
+.quotation-document__brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.quotation-document__brand em {
+  font-style: normal;
+  color: var(--teal);
+}
+
+.quotation-document__meta {
+  text-align: right;
+}
+
+.quotation-document__meta h4 {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--navy);
+}
+
+.quotation-document .table {
+  margin: var(--space-3) 0;
+}
+
+.quotation-document .table th {
+  background: var(--cloud);
+}
+
+.quotation-totals {
+  margin-left: auto;
+  max-width: 280px;
+}
+
+.quotation-totals div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+
+.quotation-totals dt {
+  color: var(--text-muted);
+}
+
+.quotation-totals__final {
+  margin-top: 0.4rem;
+  padding-top: 0.7rem !important;
+  border-top: 2px solid var(--navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.quotation-totals__final dt {
+  color: var(--navy);
+}
+
+.quotation-document__note {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px dashed #d5dde8;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Responsive additions ---------- */
+@media (max-width: 1100px) {
+  .quotation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-list {
+    grid-template-columns: 1fr;
+  }
+  .quotation-document {
+    padding: var(--space-2);
+  }
+}
+
+/* ---------- Print: output only the quotation document ---------- */
+@media print {
+  .content {
+    padding: 0;
+    max-width: none;
+  }
+  .quotation-layout {
+    display: block;
+    margin: 0;
+  }
+  .quotation-preview-card {
+    padding: 0;
+    box-shadow: none;
+  }
+  .quotation-document {
+    border: none;
+    border-top: 5px solid var(--navy);
+  }
+  .toast-container,
+  .modal {
+    display: none !important;
+  }
+}

@@ -1,0 +1,75 @@
+/* ==========================================================
+   FinDesk - Dashboard page styles
+   Used by: dashboard.html
+   ========================================================== */
+
+/* Quick action buttons in the page header */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* Statistic cards: a coloured accent on the left edge */
+.stat-card {
+  border-left: 4px solid var(--teal);
+}
+
+.grid--4 > .stat-card:nth-child(2) { border-left-color: var(--champagne); }
+.grid--4 > .stat-card:nth-child(3) { border-left-color: var(--slate); }
+.grid--4 > .stat-card:nth-child(4) { border-left-color: var(--success); }
+
+/* Two-column rows: wide card plus narrow card */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* Chart canvas scales with its card */
+.dashboard-grid canvas {
+  width: 100%;
+  height: auto;
+}
+
+/* Business summary list */
+.summary-list {
+  margin-top: var(--space-2);
+}
+
+.summary-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 0.92rem;
+}
+
+.summary-list li:last-child {
+  border-bottom: none;
+}
+
+.summary-list span {
+  color: var(--text-muted);
+}
+
+.summary-list strong {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-actions {
+    width: 100%;
+  }
+  .quick-actions .btn {
+    flex: 1 1 100%;
+  }
+}
